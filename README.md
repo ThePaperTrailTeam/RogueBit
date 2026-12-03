@@ -13,7 +13,7 @@ _Shadowcasting, A\* pursuit and multi-floor dungeons, written from scratch on .N
 <p align="center">
   <a href="https://github.com/Stiven-Gjekaj/RogueBit/actions/workflows/ci.yml"><img src="https://github.com/Stiven-Gjekaj/RogueBit/actions/workflows/ci.yml/badge.svg" alt="CI"/></a>
   <a href="https://github.com/Stiven-Gjekaj/RogueBit/releases"><img src="https://img.shields.io/github/v/release/Stiven-Gjekaj/RogueBit?include_prereleases&style=flat-square&color=orange&label=pre-release" alt="The latest pre-release"/></a>
-  <img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="MIT License"/>
+  <img src="https://img.shields.io/badge/license-CC_BY--NC_4.0-green?style=flat-square" alt="CC BY-NC 4.0 License"/>
 </p>
 
 <p align="center">
@@ -288,4 +288,5 @@ continuous integration, because it needs a display.
 
 ## Licence
 
-MIT. See [LICENSE](LICENSE).
+CC BY-NC 4.0. You can fork, change, and share RogueBit with credit, but not
+for a commercial purpose. See [LICENSE](LICENSE).
