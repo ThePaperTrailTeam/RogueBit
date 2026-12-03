@@ -14,7 +14,7 @@
     <Authors>Stiven Gjekaj</Authors>
     <Product>RogueBit</Product>
     <RepositoryUrl>https://github.com/Stiven-Gjekaj/RogueBit</RepositoryUrl>
-    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageLicenseExpression>CC-BY-NC-4.0</PackageLicenseExpression>
   </PropertyGroup>
 
 </Project>
