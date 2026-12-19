@@ -45,6 +45,28 @@ already produced a dungeon.
 `Snapshot()` and `Restore()` hand over the two state words, which is what lets a
 saved run carry on rather than start again.
 
+## Perks
+
+The first time the player reaches a floor below the first, `Run.PerkOffer`
+holds three perks. The run refuses every other action until `ChoosePerk`
+answers it. A pick costs no turn.
+
+**The offer does not use the dice of the run.** It comes from a second source
+on the same seed, with a stream number made from the depth. If the offer used
+the dice of the run, a pick would move them, and every floor below would
+change. `PerkOfferTests.WhichPerkIsTakenDoesNotChangeTheFloorsBelow` goes to the
+bottom three times with different picks and compares the floors.
+
+This is a promise about the pick and not about the play that follows it. A
+floor is built when the player first reaches it, from the dice as the turns
+above left them. Monsters that wander roll those dice. So a player who takes
+other turns finds other floors below, and that was true before there were
+perks.
+
+A perk that changes a number changes the player when it is taken. A perk that
+changes a rule is one check at the place where that rule lives. The numbers
+are all in `PerkRules`.
+
 ## Moving in eight directions
 
 A diagonal step costs the same as a straight one, so Chebyshev distance is both
@@ -101,6 +123,10 @@ version it does not know, a damaged file, a floor whose size does not match its
 own dimensions, and a save that names a depth it holds no floor for, because a
 save that cannot be trusted should not be played.
 
+A save holds the perks by name, and the offer if the player has not answered it.
+Leaving the game does not skip a pick and does not change it. A load takes the
+perks again in order, which is what puts their numbers back.
+
 A run that ends deletes its save. Otherwise loading is a way to undo dying.
 
 ## The record of finished runs
@@ -121,6 +147,10 @@ It is written beside the target and moved over it, and it carries a version it
 refuses to read past, both for the same reasons the save does. The file it
 replaces had neither, which is the whole argument for not simply widening that
 one.
+
+A run also records its perks. An older file has none, and this build reads it
+all the same. The version of the file stays at one, because a higher version
+makes the game refuse the older file and then write over it.
 
 Nothing migrates the old file. It holds one number with no seed attached, and
 carrying it across would mean inventing a run that was never played.
