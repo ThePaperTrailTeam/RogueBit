@@ -149,7 +149,8 @@ public sealed class Run
         int depth,
         int deepestDepth,
         int turns,
-        IEnumerable<(string Text, MessageKind Kind, int Count)> log)
+        IEnumerable<(string Text, MessageKind Kind, int Count)> log,
+        IReadOnlyList<Perk>? perkOffer = null)
     {
         ArgumentNullException.ThrowIfNull(random);
         ArgumentNullException.ThrowIfNull(player);
@@ -168,6 +169,7 @@ public sealed class Run
         }
 
         run.floor = current;
+        run.PerkOffer = perkOffer ?? [];
 
         foreach ((string text, MessageKind kind, int count) in log)
         {

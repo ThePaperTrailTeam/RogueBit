@@ -37,6 +37,8 @@ public static class RunSerialiser
                 run.Player.Health,
                 run.Player.MaxHealth,
                 run.Player.Coins),
+            Perks = [.. run.Player.Perks.Select(p => p.ToString())],
+            PerkOffer = [.. run.PerkOffer.Select(p => p.ToString())],
             Floors = [.. run.Floors.Select(Capture)],
             Carried = [.. run.Inventory.Items.Select(Capture)],
             Weapon = run.Inventory.Weapon is { } weapon ? Capture(weapon) : null,
@@ -66,6 +68,10 @@ public static class RunSerialiser
 
         Player player = new(new Position(data.Player.X, data.Player.Y));
         player.TakeCoins(data.Player.Coins);
+
+        // Before the health, because a perk can raise the most of it.
+        foreach (string perk in data.Perks) player.TakePerk(Enum.Parse<Perk>(perk));
+
         player.TakeDamage(player.MaxHealth - Math.Clamp(data.Player.Health, 0, player.MaxHealth));
 
         foreach (SavedItem item in data.Carried) player.Inventory.TryAdd(Restore(item));
@@ -91,7 +97,8 @@ public static class RunSerialiser
             depth: data.Depth,
             deepestDepth: data.DeepestDepth,
             turns: data.Turns,
-            log: data.Log.Select(m => (m.Text, Enum.Parse<MessageKind>(m.Kind), m.Count)));
+            log: data.Log.Select(m => (m.Text, Enum.Parse<MessageKind>(m.Kind), m.Count)),
+            perkOffer: [.. data.PerkOffer.Select(Enum.Parse<Perk>)]);
     }
 
     private static Floor Restore(SavedFloor saved)

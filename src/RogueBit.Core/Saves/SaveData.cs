@@ -19,8 +19,11 @@ public sealed record SaveData
     /// Version 1 held one floor, because a run could only go down. It cannot be
     /// read into this shape: it does not record where the player came in, so
     /// the floor it holds has nowhere to put the stairs back up.
+    ///
+    /// Version 2 had no perks. A run resumed from it would stand deep in the
+    /// dungeon with none of the picks that the floors above it now give.
     /// </summary>
-    public const int CurrentVersion = 2;
+    public const int CurrentVersion = 3;
 
     public int Version { get; init; } = CurrentVersion;
 
@@ -40,6 +43,15 @@ public sealed record SaveData
     public required ulong RandomIncrement { get; init; }
 
     public required SavedPlayer Player { get; init; }
+
+    /// <summary>Every perk taken, by name, the oldest first.</summary>
+    public required IReadOnlyList<string> Perks { get; init; }
+
+    /// <summary>
+    /// The perks the player still has to choose from, by name. It is empty
+    /// when there is no choice to make. Leaving the game does not skip a pick.
+    /// </summary>
+    public required IReadOnlyList<string> PerkOffer { get; init; }
 
     /// <summary>
     /// Every floor the run has been on. All of them, not only the one being

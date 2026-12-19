@@ -433,4 +433,40 @@ public sealed class SaveLoadTests : IDisposable
         Assert.EndsWith("RogueBit", path);
         Assert.True(Path.IsPathRooted(path));
     }
+
+    [Fact]
+    public void ThePerksComeBackWithWhatTheyGave()
+    {
+        Run original = new(seed: 4242);
+        foreach (Perk perk in (Perk[])[Perk.Tough, Perk.Strong, Perk.Tough, Perk.Guarded, Perk.Lunge])
+        {
+            original.Player.TakePerk(perk);
+        }
+
+        original.Player.TakeDamage(3);
+
+        Run resumed = RunSerialiser.Restore(RunSerialiser.Capture(original));
+
+        Assert.Equal(original.Player.Perks, resumed.Player.Perks);
+        Assert.Equal(original.Player.MaxHealth, resumed.Player.MaxHealth);
+        Assert.Equal(original.Player.Health, resumed.Player.Health);
+        Assert.Equal(original.Player.Power, resumed.Player.Power);
+        Assert.Equal(original.Player.Defence, resumed.Player.Defence);
+    }
+
+    [Fact]
+    public void APickThatWasNotMadeIsStillWaiting()
+    {
+        Run original = new(seed: 4242);
+        original.Player.Position = original.Map.StairsDown;
+        original.Descend();
+        Assert.NotEmpty(original.PerkOffer);
+
+        System.Write(RunSerialiser.Capture(original));
+        Run resumed = RunSerialiser.Restore(System.Read()!);
+
+        Assert.Equal(original.PerkOffer, resumed.PerkOffer);
+        Assert.Equal(ActionResult.Refused, resumed.Wait());
+        Assert.Equal(ActionResult.Took, resumed.ChoosePerk(resumed.PerkOffer[0]));
+    }
 }
