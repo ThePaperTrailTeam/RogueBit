@@ -46,8 +46,9 @@ is on them.
 
 ## v0.3: a run worth repeating
 
-- **More than one way to build a character.** Right now every run plays the
-  same, because the only choice is which weapon to carry.
+- ~~**More than one way to build a character.**~~ Done, in v1.0. Every new floor
+  offers three perks and the player takes one. Some raise a number and some
+  change a rule, so two runs on one seed can follow two plans.
 - ~~**Monsters that do something other than walk at you.**~~ Done. Two of them.
   A scavenger comes at you while it is whole and runs once it is below half,
   which turns a fight into a chase and makes a trap behind it worth having. A
@@ -66,6 +67,18 @@ is on them.
   with how it went last time, so the run has something to be measured against
   from the first turn, and the panel at the end says whether this one beat it.
   It replaces a file that held one integer with no seed attached to it.
+
+## v1.0: finished
+
+Shipped. The last open item of v0.3 was the last open item of all. The game has
+what it set out to have, and this is the version that says so.
+
+- **Perks**, nine picks in a full run, from four that raise a number and six
+  that change a rule.
+- **A save and a record that know about them.** A pick that was not made is
+  still waiting when the run is resumed.
+
+A fault is still worth a report. A new feature is not promised.
 
 ## Not planned
 
