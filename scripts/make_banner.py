@@ -406,7 +406,7 @@ def build() -> str:
 
     parts.append(
         f'<text x="{LEFT_X}" y="437" class="mono" font-size="12" fill="{DIM}">'
-        f'v{version()}  \u00b7  MIT  \u00b7  {TESTS} tests  \u00b7  the core does no drawing</text>'
+        f'v{version()}  \u00b7  GPL-3.0  \u00b7  {TESTS} tests  \u00b7  the core does no drawing</text>'
     )
 
     # ---- right: the game ----
