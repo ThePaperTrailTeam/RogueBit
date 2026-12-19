@@ -343,6 +343,8 @@ public sealed class GameScreen : SadConsole.Console
                     _ => lit ? theme.WallLit : theme.WallRemembered,
                 };
 
+                if (run.CanSeeTrapAt(cell)) (glyph, colour) = (MapText.TrapInSight, theme.Trap);
+
                 PrintOnMap(x + shakeX, y + shakeY, glyph, colour);
             }
         }

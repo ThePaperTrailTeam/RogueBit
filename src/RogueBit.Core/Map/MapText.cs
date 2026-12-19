@@ -15,6 +15,12 @@ namespace RogueBit.Core.Map;
 /// </summary>
 public static class MapText
 {
+    /// <summary>
+    /// An armed trap for a player who can see it. It is not the glyph of a
+    /// spent trap, so the two differ by more than their colour.
+    /// </summary>
+    public const char TrapInSight = '%';
+
     /// <summary>The character this game draws a tile with.</summary>
     public static char Glyph(TileKind kind) => kind switch
     {
