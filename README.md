@@ -7,12 +7,12 @@ _Shadowcasting, A\* pursuit and multi-floor dungeons, written from scratch on .N
 <p align="center">
   <img src="https://img.shields.io/badge/.NET-10.0-512BD4?style=for-the-badge&logo=dotnet&logoColor=white" alt=".NET 10"/>
   <img src="https://img.shields.io/badge/SadConsole-10.10-2C7D8C?style=for-the-badge" alt="SadConsole 10.10"/>
-  <img src="https://img.shields.io/badge/tests-389_passing-427819?style=for-the-badge" alt="389 tests passing"/>
+  <img src="https://img.shields.io/badge/tests-432_passing-427819?style=for-the-badge" alt="432 tests passing"/>
 </p>
 
 <p align="center">
   <a href="https://github.com/ThePaperTrailTeam/RogueBit/actions/workflows/ci.yml"><img src="https://github.com/ThePaperTrailTeam/RogueBit/actions/workflows/ci.yml/badge.svg" alt="CI"/></a>
-  <a href="https://github.com/ThePaperTrailTeam/RogueBit/releases"><img src="https://img.shields.io/github/v/release/ThePaperTrailTeam/RogueBit?include_prereleases&style=flat-square&color=orange&label=pre-release" alt="The latest pre-release"/></a>
+  <a href="https://github.com/ThePaperTrailTeam/RogueBit/releases"><img src="https://img.shields.io/github/v/release/ThePaperTrailTeam/RogueBit?style=flat-square&color=orange&label=release" alt="The latest release"/></a>
   <img src="https://img.shields.io/badge/license-GPL--3.0-green?style=flat-square" alt="GPL-3.0 License"/>
 </p>
 
@@ -183,6 +183,7 @@ Run the tests with `dotnet test`.
 | `g` | Pick up what is under you |
 | `,` | Take the stairs you are standing on, up or down |
 | `i` | Open the pack, then a letter to use an item |
+| `a` `b` `c` | Choose a perk, when a new floor offers one |
 | `m` | Read back through the whole log |
 | `F5` | Save the run without leaving it |
 | `r` | Start the same seed again |
@@ -230,6 +231,13 @@ stopped. A run that ends is removed, so dying cannot be undone by loading.
   past still lying there. Retreating to ground you have already cleared is a
   real move, and the depth bonus is paid on how deep you got rather than where
   you are standing, so turning back costs no points.
+- **A perk on every new floor.** The first time you reach a floor, you pick one
+  of three perks, and it lasts for the run. Four of them raise a number and
+  can be taken again. Six of them change a rule: you see hidden traps, traps do
+  not go off under you, a howler's call falls short, a diagonal attack hits
+  harder, coins are worth double, or a kill heals you. A full run gives nine
+  picks. The seed decides what is on offer, and a pick draws nothing from the
+  dice of the run.
 - **Equipment.** A weapon slot and an armour slot, both reading straight through
   to the numbers combat uses.
 - **A message log** that counts a repeated line rather than letting a run of
@@ -280,10 +288,10 @@ scripts/                Builds assets/banner.svg from that capture
 
 ## Status
 
-Alpha. The game is playable from the first floor to the warden at the bottom.
-389 tests cover it: 325 against the rules and 64 against the frontend, which
-covers the effects, the scrolling of the log, the keyboard, the panels and the
-command line. The window itself is compiled on three platforms but never run by
+Finished. The game is playable from the first floor to the warden at the
+bottom. 432 tests cover it: 362 against the rules and 70 against the frontend,
+which covers the effects, the scrolling of the log, the keyboard, the panels and
+the command line. The window itself is compiled on three platforms but never run by
 continuous integration, because it needs a display.
 
 ## Licence
