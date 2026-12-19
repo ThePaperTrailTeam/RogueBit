@@ -129,6 +129,13 @@ public sealed class GameScreen : SadConsole.Console
             return true;
         }
 
+        if (run.PerkOffer.Count > 0)
+        {
+            HandlePerkKeys(keyboard);
+            Draw();
+            return true;
+        }
+
         if (showingInventory)
         {
             HandleInventoryKeys(keyboard);
@@ -258,6 +265,21 @@ public sealed class GameScreen : SadConsole.Console
         else if (keyboard.IsKeyPressed(Keys.End)) logScroll.ToTheNewest();
     }
 
+    /// <summary>
+    /// Takes the perk whose letter is pressed. No other key is read, because
+    /// the run refuses everything else until the pick is made.
+    /// </summary>
+    private void HandlePerkKeys(Keyboard keyboard)
+    {
+        for (int i = 0; i < run.PerkOffer.Count; i++)
+        {
+            if (!keyboard.IsKeyPressed(Keys.A + i)) continue;
+
+            run.ChoosePerk(run.PerkOffer[i]);
+            return;
+        }
+    }
+
     private void HandleInventoryKeys(Keyboard keyboard)
     {
         // Escape is dealt with before this, so only the opening key closes here.
@@ -293,6 +315,7 @@ public sealed class GameScreen : SadConsole.Console
 
         if (showingInventory) DrawInventory();
         if (showingLog) DrawWholeLog();
+        if (run.PerkOffer.Count > 0) DrawPerkOffer();
         if (run.IsOver) DrawGameOver();
     }
 
@@ -447,6 +470,28 @@ public sealed class GameScreen : SadConsole.Console
         }
 
         this.Print(left + 2, top + height - 1, "letter to use, i to close", theme.TextDim, new Color(22, 26, 30));
+    }
+
+    /// <summary>The perks on offer, over the floor they were found on.</summary>
+    private void DrawPerkOffer()
+    {
+        Color background = new(22, 26, 30);
+        string[] lines = PerkPanel.Lines(run.PerkOffer, run.Depth);
+
+        int width = lines.Max(l => l.Length) + 6;
+        int left = (ScreenWidth - width) / 2;
+        const int top = 8;
+
+        this.Fill(new Area(left, top, width, lines.Length + 2), theme.Text, background, 0);
+
+        for (int i = 0; i < lines.Length; i++)
+        {
+            Color colour = i == 0 ? theme.Stairs
+                : i == lines.Length - 1 || lines[i].StartsWith(' ') ? theme.TextDim
+                : theme.Text;
+
+            this.Print(left + 3, top + 1 + i, lines[i], colour, background);
+        }
     }
 
     /// <summary>
