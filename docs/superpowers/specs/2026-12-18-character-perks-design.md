@@ -1,6 +1,6 @@
 # Character perks: design
 
-Status: approved for planning. Not built.
+Status: built.
 
 ## Intent
 
@@ -113,11 +113,12 @@ The names and the numbers are the calls of the designer. Balance them in play.
 - `Saves/SaveData.cs`: `SavedPlayer` gets the perks. The save gets the pending
   offer. `CurrentVersion` goes to 3. The game refuses a version 2 save, as it
   refuses version 1 now.
-- `Saves/RunHistory.cs`: `FinishedRun` gets the perks taken. `RunRecord`
-  goes to version 2.
+- `Saves/RunHistory.cs`: `FinishedRun` gets the perks taken. `RunRecord` stays
+  at version 1. A higher version makes the game refuse the older file, and the
+  next finished run then writes over the record of the player.
 - `RogueBit.Console`: a perk panel. Use the pack screen in `GameScreen` as the
   model. `EndOfRun` lists the perks.
-- `FloorPrinter`: no change. It prints the whole floor.
+- `FloorPrinter`: it answers each offer on the way down, with any perk.
 
 ## Tests
 
@@ -137,7 +138,7 @@ The human gave the direction and left these to the designer:
 - No skip.
 - The list of perks and their numbers.
 - The offer stream on the seed and the depth.
-- The save and the run record go up one version and refuse the old version.
+- The save goes up one version and refuses the old version.
 
 ## Left to the builder
 
