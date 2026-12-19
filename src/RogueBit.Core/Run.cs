@@ -679,6 +679,10 @@ public sealed class Run
     {
         if (Map[actor.Position] != TileKind.TrapArmed) return;
 
+        // It says nothing. A line here would tell the player where the trap is,
+        // and that is what the other trap perk is for.
+        if (isPlayer && Player.Has(Perk.LightStep)) return;
+
         Map[actor.Position] = TileKind.TrapSprung;
 
         int damage = actor.TakeDamage(SpawnTable.TrapDamage(Depth));

@@ -56,4 +56,29 @@ public class RulePerkTests
 
         Assert.Equal(1 + 3 + 4 + 4, run.Player.Health);
     }
+
+    [Fact]
+    public void LightStepLeavesTheTrapArmedUnderThePlayer()
+    {
+        Run run = Arena(Perk.LightStep);
+        int before = run.Player.Health;
+
+        run.Move(Directions.East);
+
+        Assert.Equal(before, run.Player.Health);
+        Assert.Equal(TileKind.TrapArmed, run.Map[new Position(2, 1)]);
+    }
+
+    [Fact]
+    public void LightStepDoesNotHelpAMonster()
+    {
+        Monster goblin = Target(new Position(1, 1));
+        Run run = Arena(Perk.LightStep, [goblin]);
+        run.Player.Position = new Position(5, 1);
+
+        run.Wait();
+
+        Assert.Equal(TileKind.TrapSprung, run.Map[new Position(2, 1)]);
+        Assert.True(goblin.Health < goblin.MaxHealth);
+    }
 }
