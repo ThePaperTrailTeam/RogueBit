@@ -83,4 +83,25 @@ public static class PerkRules
         Perk.Bloodlust => $"Each kill by your hand heals {BloodlustHealing}.",
         _ => throw new ArgumentOutOfRangeException(nameof(perk), perk, "That is not a perk."),
     };
+
+    /// <summary>How many perks a new floor offers.</summary>
+    public const int OfferSize = 3;
+
+    /// <summary>The first stream of chance that offers use. Each floor has its own.</summary>
+    private const int FirstOfferStream = 1000;
+
+    /// <summary>
+    /// The perks a floor offers to a player who holds these ones.
+    ///
+    /// The offer has a source of chance of its own. If it used the dice of the
+    /// run, a pick would change every floor below it.
+    /// </summary>
+    internal static IReadOnlyList<Perk> Offer(int seed, int depth, IReadOnlyCollection<Perk> held)
+    {
+        SeededRandom random = SeededRandom.OnStream(seed, FirstOfferStream + depth);
+        List<Perk> open = [.. All.Where(p => p.CanRepeat() || !held.Contains(p))];
+
+        random.Shuffle(open);
+        return open[..OfferSize];
+    }
 }

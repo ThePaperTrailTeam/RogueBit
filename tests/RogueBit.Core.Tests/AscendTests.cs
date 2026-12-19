@@ -188,6 +188,7 @@ public class AscendTests
         // On the stairs down, it goes down.
         run.Player.Position = run.Map.StairsDown;
         Assert.Equal(ActionResult.Took, run.TakeStairs());
+        run.ChoosePerk(run.PerkOffer[0]);
         Assert.Equal(2, run.Depth);
 
         // On the stairs up, the same key goes up.
@@ -211,5 +212,8 @@ public class AscendTests
     {
         run.Player.Position = run.Map.StairsDown;
         Assert.Equal(ActionResult.Took, run.Descend());
+
+        // A floor the player saw before offers nothing.
+        if (run.PerkOffer.Count > 0) run.ChoosePerk(run.PerkOffer[0]);
     }
 }

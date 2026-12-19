@@ -61,6 +61,17 @@ public sealed class SeededRandom
     /// <summary>A source seeded from the clock, for a run the player did not pin.</summary>
     public static SeededRandom FromClock() => new(Environment.TickCount);
 
+    /// <summary>
+    /// A second source on the same seed, with numbers of its own. A draw from
+    /// it does not move the dice of the run, so nothing the run builds later
+    /// changes. Stream 1 is the run itself.
+    /// </summary>
+    internal static SeededRandom OnStream(int seed, int stream)
+    {
+        ArgumentOutOfRangeException.ThrowIfLessThan(stream, 2);
+        return new SeededRandom(seed, (ulong)stream);
+    }
+
     /// <summary>A new source on the same seed, which replays the run exactly.</summary>
     public SeededRandom Restart() => new(Seed);
 

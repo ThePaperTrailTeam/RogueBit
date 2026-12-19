@@ -74,6 +74,16 @@ public sealed class Run
     /// <summary>True when the run has ended, whichever way it ended.</summary>
     public bool IsOver => !Player.IsAlive || HasWon;
 
+    /// <summary>
+    /// The perks the player has to choose from now, or nothing when there is
+    /// no choice to make. Every other action is refused until
+    /// <see cref="ChoosePerk"/> answers it.
+    /// </summary>
+    public IReadOnlyList<Perk> PerkOffer { get; private set; } = [];
+
+    /// <summary>True when the player cannot act, because the run is over or a perk is not chosen yet.</summary>
+    private bool CannotAct => IsOver || PerkOffer.Count > 0;
+
     /// <summary>Every floor this run has been on, the shallowest first.</summary>
     public IEnumerable<Floor> Floors => floors.Values.OrderBy(f => f.Depth);
 
@@ -217,7 +227,7 @@ public sealed class Run
     /// </summary>
     public ActionResult Move(Position step)
     {
-        if (IsOver) return ActionResult.Refused;
+        if (CannotAct) return ActionResult.Refused;
 
         Position target = Player.Position + step;
 
@@ -250,7 +260,7 @@ public sealed class Run
     /// <summary>Stands still for a turn, which lets the monsters close in.</summary>
     public ActionResult Wait()
     {
-        if (IsOver) return ActionResult.Refused;
+        if (CannotAct) return ActionResult.Refused;
 
         BeginTurn();
         EndTurn();
@@ -260,7 +270,7 @@ public sealed class Run
     /// <summary>Picks up whatever is underfoot that is not taken automatically.</summary>
     public ActionResult PickUp()
     {
-        if (IsOver) return ActionResult.Refused;
+        if (CannotAct) return ActionResult.Refused;
 
         Item? item = ItemsAt(Player.Position).FirstOrDefault(i => !i.IsPickedUpByWalkingOver);
 
@@ -288,7 +298,7 @@ public sealed class Run
     public ActionResult Use(Item item)
     {
         ArgumentNullException.ThrowIfNull(item);
-        if (IsOver) return ActionResult.Refused;
+        if (CannotAct) return ActionResult.Refused;
 
         if (item.IsEquipment)
         {
@@ -316,6 +326,20 @@ public sealed class Run
         return ActionResult.Took;
     }
 
+    /// <summary>
+    /// Takes one of the perks on offer. It costs no turn, because the player
+    /// has not set foot on the floor yet.
+    /// </summary>
+    public ActionResult ChoosePerk(Perk perk)
+    {
+        if (IsOver || !PerkOffer.Contains(perk)) return ActionResult.Refused;
+
+        Player.TakePerk(perk);
+        PerkOffer = [];
+        Log.Add($"You take {perk.Name()}. {perk.Describe()}", MessageKind.Good);
+        return ActionResult.Took;
+    }
+
     /// <summary>Which way the player came onto a floor.</summary>
     private enum Arrival
     {
@@ -329,7 +353,7 @@ public sealed class Run
     /// <summary>Goes down the stairs, if the player is standing on them.</summary>
     public ActionResult Descend()
     {
-        if (IsOver) return ActionResult.Refused;
+        if (CannotAct) return ActionResult.Refused;
 
         if (GameRules.IsFinalDepth(Depth))
         {
@@ -364,7 +388,7 @@ public sealed class Run
     /// <summary>Goes back up the stairs, if the player is standing on them.</summary>
     public ActionResult Ascend()
     {
-        if (IsOver) return ActionResult.Refused;
+        if (CannotAct) return ActionResult.Refused;
 
         // The first floor has no such tile anywhere, so this one test also
         // covers the way out of the dungeon being shut.
@@ -383,8 +407,14 @@ public sealed class Run
 
     private void EnterFloor(int depth, Arrival arrival)
     {
+        // Only new ground pays, so climbing and coming back offers nothing.
+        // The first floor is where the run starts and not a floor reached.
+        bool isNewGround = depth > 1 && depth > DeepestDepth;
+
         Depth = depth;
         DeepestDepth = Math.Max(DeepestDepth, depth);
+
+        if (isNewGround) PerkOffer = PerkRules.Offer(Seed, depth, Player.Perks);
 
         if (!floors.TryGetValue(depth, out Floor? kept))
         {

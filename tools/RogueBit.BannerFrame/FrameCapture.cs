@@ -121,6 +121,7 @@ public sealed class FrameCapture
         if (frontier is null && run.Map[run.Player.Position] == TileKind.StairsDown)
         {
             run.Descend();
+            if (run.PerkOffer.Count > 0) run.ChoosePerk(run.PerkOffer[0]);
             return;
         }
 

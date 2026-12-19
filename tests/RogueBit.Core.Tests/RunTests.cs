@@ -158,6 +158,7 @@ public class RunTests
             {
                 run.Move(walk[i % walk.Length]);
                 run.Descend();
+                if (run.PerkOffer.Count > 0) run.ChoosePerk(run.PerkOffer[0]);
             }
 
             return (run.Depth, run.Score, run.Player.Health, run.Turns);
@@ -260,6 +261,9 @@ public class RunTests
     private static bool StandOnStairsAndDescend(Run run)
     {
         run.Player.Position = run.Map.StairsDown;
-        return run.Descend() == ActionResult.Took;
+        if (run.Descend() != ActionResult.Took) return false;
+
+        run.ChoosePerk(run.PerkOffer[0]);
+        return true;
     }
 }

@@ -45,6 +45,7 @@ public sealed class SaveLoadTests : IDisposable
         {
             run.Player.Position = run.Map.StairsDown;
             Assert.Equal(ActionResult.Took, run.Descend());
+            run.ChoosePerk(run.PerkOffer[0]);
         }
 
         return run;

@@ -29,6 +29,9 @@ public static class FloorPrinter
             {
                 throw new InvalidOperationException($"Floor {run.Depth} of seed {seed} has no way down.");
             }
+
+            // Which perk does not matter here. A pick never changes a floor.
+            run.ChoosePerk(run.PerkOffer[0]);
         }
 
         return MapText.Render(run.Map);
