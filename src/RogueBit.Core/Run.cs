@@ -552,7 +552,7 @@ public sealed class Run
     {
         foreach (Item coin in ItemsAt(Player.Position).Where(i => i.IsPickedUpByWalkingOver).ToList())
         {
-            Player.TakeCoins(coin.Value);
+            Player.TakeCoins(coin.Value * (Player.Has(Perk.Scrounger) ? PerkRules.ScroungerFactor : 1));
             floor.Items.Remove(coin);
         }
     }

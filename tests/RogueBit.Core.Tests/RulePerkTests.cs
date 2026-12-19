@@ -143,4 +143,16 @@ public class RulePerkTests
 
         Assert.Equal(run.Player.Power + extra, goblin.MaxHealth - goblin.Health);
     }
+
+    [Theory]
+    [InlineData(null, 3)]
+    [InlineData(Perk.Scrounger, 6)]
+    public void ScroungerDoublesACoinOnTheFloor(Perk? perk, int worth)
+    {
+        Run run = Arena(perk, items: [Item.Coin(new Position(1, 2), value: 3)]);
+
+        run.Move(Directions.South);
+
+        Assert.Equal(worth, run.Player.Coins);
+    }
 }
