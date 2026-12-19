@@ -763,11 +763,12 @@ public sealed class Run
     {
         howler.IsAlerted = true;
         int answered = 0;
+        int carries = Player.Has(Perk.Muffled) ? PerkRules.MuffledCallRadius : SpawnTable.CallRadius;
 
         foreach (Monster other in floor.Monsters)
         {
             if (!other.IsAlive || ReferenceEquals(other, howler) || other.IsAlerted) continue;
-            if (other.Position.ChebyshevDistanceTo(howler.Position) > SpawnTable.CallRadius) continue;
+            if (other.Position.ChebyshevDistanceTo(howler.Position) > carries) continue;
 
             other.IsAlerted = true;
             answered++;

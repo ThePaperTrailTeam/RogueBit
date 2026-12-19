@@ -100,4 +100,33 @@ public class RulePerkTests
 
         Assert.False(run.CanSeeTrapAt(new Position(2, 1)));
     }
+
+    [Theory]
+    [InlineData(null, 9, true)]
+    [InlineData(Perk.Muffled, 9, false)]
+    [InlineData(Perk.Muffled, 8, true)]
+    public void MuffledShortensTheCall(Perk? perk, int goblinAt, bool hears)
+    {
+        Monster howler = new(new Position(2, 2), maxHealth: 10, power: 0, defence: 0)
+        {
+            Glyph = 'h',
+            Name = "a howler",
+            Behaviour = MonsterBehaviour.Howler,
+            AggroRadius = 20,
+            CoinReward = 0,
+        };
+        Monster goblin = new(new Position(goblinAt, 2), maxHealth: 10, power: 0, defence: 0)
+        {
+            Glyph = 'g',
+            Name = "a goblin",
+            Behaviour = MonsterBehaviour.Chaser,
+            AggroRadius = 0,
+            CoinReward = 0,
+        };
+        Run run = Arena(perk, [howler, goblin]);
+
+        run.Wait();
+
+        Assert.Equal(hears, goblin.IsAlerted);
+    }
 }
