@@ -507,7 +507,11 @@ public sealed class Run
 
     private void AttackMonster(Monster monster)
     {
-        AttackResult result = CombatResolver.Resolve(Player.Power, monster);
+        Position reach = monster.Position - Player.Position;
+        bool lunges = Player.Has(Perk.Lunge) && reach.X != 0 && reach.Y != 0;
+        int power = Player.Power + (lunges ? PerkRules.LungeDamage : 0);
+
+        AttackResult result = CombatResolver.Resolve(power, monster);
         Log.Add(
             CombatResolver.Describe("you", monster.Name, result, attackerIsPlayer: true),
             result.Killed ? MessageKind.Good : MessageKind.Normal);

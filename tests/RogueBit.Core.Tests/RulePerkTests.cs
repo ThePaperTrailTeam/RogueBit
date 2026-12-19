@@ -129,4 +129,18 @@ public class RulePerkTests
 
         Assert.Equal(hears, goblin.IsAlerted);
     }
+
+    [Theory]
+    [InlineData(null, 2, 2, 0)]
+    [InlineData(Perk.Lunge, 2, 2, 2)]
+    [InlineData(Perk.Lunge, 1, 2, 0)]
+    public void LungeHitsHarderOnADiagonalOnly(Perk? perk, int x, int y, int extra)
+    {
+        Monster goblin = Target(new Position(x, y));
+        Run run = Arena(perk, [goblin]);
+
+        run.Move(goblin.Position - run.Player.Position);
+
+        Assert.Equal(run.Player.Power + extra, goblin.MaxHealth - goblin.Health);
+    }
 }
