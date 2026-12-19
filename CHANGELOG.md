@@ -4,7 +4,32 @@ All notable changes to RogueBit are recorded here. The format is based on
 Keep a Changelog (https://keepachangelog.com), and this project follows
 Semantic Versioning.
 
-## Unreleased
+## 1.0.0
+
+The game is finished. This version adds the last thing the roadmap asked for.
+
+### Added
+
+- **A perk on every new floor.** The first time you reach a floor, three perks
+  are on offer and you take one with its letter. It lasts for the run, and a
+  full run gives nine. Tough, Strong, Guarded and Medic raise a number and add
+  up. Trapwise shows hidden traps in view. Light step keeps traps quiet under
+  you, but not under a monster. Muffled makes a howler's call carry six cells
+  and not twelve. Lunge adds two to a diagonal attack. Scrounger doubles the
+  coins on the floor. Bloodlust heals two for each kill by your hand.
+- **Offers that leave the dungeon alone.** They come from the seed, but not from
+  the dice of the run, so which perk you take moves nothing on the floors below.
+- **The perks you hold** are above the status line, on the panel at the end, and
+  in `runs.json`.
+
+### Changed
+
+- **A save from an older version does not load.** It has no perks in it, and
+  would put you deep in the dungeon without the picks you should have. Finish a
+  run in progress before you upgrade. The record of past runs is kept.
+- **The project is under GPL-3.0-or-later.** The banner still said MIT.
+- **The project lives at `ThePaperTrailTeam/RogueBit`.** The installers and every
+  link use that address now.
 
 ### Fixed
 
