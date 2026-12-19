@@ -11,8 +11,8 @@ _Shadowcasting, A\* pursuit and multi-floor dungeons, written from scratch on .N
 </p>
 
 <p align="center">
-  <a href="https://github.com/Stiven-Gjekaj/RogueBit/actions/workflows/ci.yml"><img src="https://github.com/Stiven-Gjekaj/RogueBit/actions/workflows/ci.yml/badge.svg" alt="CI"/></a>
-  <a href="https://github.com/Stiven-Gjekaj/RogueBit/releases"><img src="https://img.shields.io/github/v/release/Stiven-Gjekaj/RogueBit?include_prereleases&style=flat-square&color=orange&label=pre-release" alt="The latest pre-release"/></a>
+  <a href="https://github.com/ThePaperTrailTeam/RogueBit/actions/workflows/ci.yml"><img src="https://github.com/ThePaperTrailTeam/RogueBit/actions/workflows/ci.yml/badge.svg" alt="CI"/></a>
+  <a href="https://github.com/ThePaperTrailTeam/RogueBit/releases"><img src="https://img.shields.io/github/v/release/ThePaperTrailTeam/RogueBit?include_prereleases&style=flat-square&color=orange&label=pre-release" alt="The latest pre-release"/></a>
   <img src="https://img.shields.io/badge/license-GPL--3.0-green?style=flat-square" alt="GPL-3.0 License"/>
 </p>
 
@@ -126,13 +126,13 @@ builds, so there is no .NET to fetch, nothing to clone and nothing to compile.
 **Linux and macOS**
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/Stiven-Gjekaj/RogueBit/main/scripts/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/ThePaperTrailTeam/RogueBit/main/scripts/install.sh | sh
 ```
 
 **Windows**
 
 ```powershell
-irm https://raw.githubusercontent.com/Stiven-Gjekaj/RogueBit/main/scripts/install.ps1 | iex
+irm https://raw.githubusercontent.com/ThePaperTrailTeam/RogueBit/main/scripts/install.ps1 | iex
 ```
 
 Then `roguebit`. The script checks the download against the checksums published
@@ -148,7 +148,7 @@ before running it than take it off a branch.
 Prerequisites: the [.NET 10 SDK](https://dotnet.microsoft.com/download).
 
 ```sh
-git clone https://github.com/Stiven-Gjekaj/RogueBit
+git clone https://github.com/ThePaperTrailTeam/RogueBit
 cd RogueBit
 dotnet run --project src/RogueBit.Console
 ```

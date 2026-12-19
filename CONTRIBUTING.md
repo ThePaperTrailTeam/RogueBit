@@ -8,7 +8,7 @@ expected of a change.
 You need the [.NET 10 SDK](https://dotnet.microsoft.com/download). Nothing else.
 
 ```sh
-git clone https://github.com/Stiven-Gjekaj/RogueBit
+git clone https://github.com/ThePaperTrailTeam/RogueBit
 cd RogueBit
 dotnet test
 ```
