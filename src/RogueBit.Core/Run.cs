@@ -216,6 +216,13 @@ public sealed class Run
     /// <summary>The items lying on a cell.</summary>
     public IEnumerable<Item> ItemsAt(Position position) => floor.Items.Where(i => i.Position == position);
 
+    /// <summary>
+    /// True when the player can tell that an armed trap is on a cell. Only
+    /// <see cref="Perk.Trapwise"/> allows it, and only for a cell in view.
+    /// </summary>
+    public bool CanSeeTrapAt(Position position) =>
+        Player.Has(Perk.Trapwise) && Map.IsVisible(position) && Map[position] == TileKind.TrapArmed;
+
     /// <summary>True when something is standing on a cell already.</summary>
     public bool IsOccupied(Position position) =>
         (Player.IsAlive && Player.Position == position) || MonsterAt(position) is not null;

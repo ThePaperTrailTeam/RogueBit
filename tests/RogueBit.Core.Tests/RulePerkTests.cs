@@ -81,4 +81,23 @@ public class RulePerkTests
         Assert.Equal(TileKind.TrapSprung, run.Map[new Position(2, 1)]);
         Assert.True(goblin.Health < goblin.MaxHealth);
     }
+
+    [Fact]
+    public void TrapwiseShowsAnArmedTrapInView()
+    {
+        Assert.True(Arena(Perk.Trapwise).CanSeeTrapAt(new Position(2, 1)));
+        Assert.False(Arena(perk: null).CanSeeTrapAt(new Position(2, 1)));
+        Assert.False(Arena(Perk.Trapwise).CanSeeTrapAt(new Position(3, 1)));
+    }
+
+    [Fact]
+    public void TrapwiseShowsNothingOutOfView()
+    {
+        Run run = Arena(Perk.Trapwise);
+        run.Player.Position = new Position(18, 1);
+
+        run.Wait();
+
+        Assert.False(run.CanSeeTrapAt(new Position(2, 1)));
+    }
 }
