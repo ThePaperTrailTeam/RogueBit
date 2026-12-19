@@ -313,7 +313,8 @@ public sealed class Run
         if (item.Kind != ItemKind.Potion) return ActionResult.Refused;
 
         BeginTurn();
-        int restored = Player.Heal(item.Healing);
+        int healing = item.Healing + (Player.Perks.Count(p => p == Perk.Medic) * PerkRules.MedicHealing);
+        int restored = Player.Heal(healing);
         Inventory.Remove(item);
 
         Log.Add(
