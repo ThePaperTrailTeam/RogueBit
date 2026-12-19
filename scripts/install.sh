@@ -2,7 +2,7 @@
 #
 # Installs RogueBit from a release, on Linux and macOS.
 #
-#     curl -fsSL https://raw.githubusercontent.com/Stiven-Gjekaj/RogueBit/main/scripts/install.sh | sh
+#     curl -fsSL https://raw.githubusercontent.com/ThePaperTrailTeam/RogueBit/main/scripts/install.sh | sh
 #
 # The releases hold self contained builds, so nothing has to be installed
 # first. No .NET, no SDK, no clone, no build.
@@ -18,7 +18,7 @@
 
 set -eu
 
-REPO="Stiven-Gjekaj/RogueBit"
+REPO="ThePaperTrailTeam/RogueBit"
 
 version="${ROGUEBIT_VERSION:-}"
 home="${ROGUEBIT_HOME:-${XDG_DATA_HOME:-$HOME/.local/share}/roguebit}"
@@ -117,9 +117,8 @@ esac
 
 # The newest release, out of an api.github.com answer.
 #
-# Not /releases/latest. That endpoint skips pre-releases, and every RogueBit
-# release so far is one, so it answers 404 here. This asks for the newest
-# release of any kind instead.
+# Not /releases/latest. That endpoint skips pre-releases. This asks for the
+# newest release of any kind instead.
 #
 # Split on the commas first. Without that, the greedy match runs to the last
 # tag_name on the line rather than the first.

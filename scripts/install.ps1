@@ -6,7 +6,7 @@
     The releases hold self contained builds, so nothing has to be installed
     first. No .NET, no SDK, no clone, no build.
 
-        irm https://raw.githubusercontent.com/Stiven-Gjekaj/RogueBit/main/scripts/install.ps1 | iex
+        irm https://raw.githubusercontent.com/ThePaperTrailTeam/RogueBit/main/scripts/install.ps1 | iex
 
 .PARAMETER Version
     Which release to install. The newest by default.
@@ -28,7 +28,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 
-$repo = 'Stiven-Gjekaj/RogueBit'
+$repo = 'ThePaperTrailTeam/RogueBit'
 
 if (-not $To) { $To = Join-Path $env:LOCALAPPDATA 'Programs\RogueBit' }
 
@@ -111,9 +111,8 @@ function Get-NewestTagFromFeed([xml] $Feed) {
 if (-not $Version) {
     Write-Host 'Looking for the newest release...'
 
-    # Not /releases/latest. That endpoint skips pre-releases, and every RogueBit
-    # release so far is one, so it answers 404 here. This asks for the newest
-    # release of any kind instead.
+    # Not /releases/latest. That endpoint skips pre-releases. This asks for the
+    # newest release of any kind instead.
     $releases = Read-Retrying { Invoke-RestMethod "https://api.github.com/repos/$repo/releases?per_page=1" }
     $Version = @($releases)[0].tag_name
 
