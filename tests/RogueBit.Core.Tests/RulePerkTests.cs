@@ -155,4 +155,32 @@ public class RulePerkTests
 
         Assert.Equal(worth, run.Player.Coins);
     }
+
+    [Theory]
+    [InlineData(null, 10)]
+    [InlineData(Perk.Bloodlust, 12)]
+    public void BloodlustHealsForAKill(Perk? perk, int health)
+    {
+        Run run = Arena(perk, [Target(new Position(1, 2), health: 1)]);
+        run.Player.TakeDamage(run.Player.Health - 10);
+
+        run.Move(Directions.South);
+
+        Assert.Empty(run.Monsters);
+        Assert.Equal(health, run.Player.Health);
+    }
+
+    [Fact]
+    public void BloodlustDoesNotHealForATrapKill()
+    {
+        Run run = Arena(Perk.Bloodlust, [Target(new Position(1, 1), health: 1)]);
+        run.Player.Position = new Position(5, 1);
+        run.Player.TakeDamage(5);
+        int before = run.Player.Health;
+
+        run.Wait();
+
+        Assert.Empty(run.Monsters);
+        Assert.Equal(before, run.Player.Health);
+    }
 }

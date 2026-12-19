@@ -524,6 +524,11 @@ public sealed class Run
         if (!result.Killed) return;
 
         MonsterDies(monster, toThePlayersHand: true);
+
+        if (!Player.Has(Perk.Bloodlust)) return;
+
+        int restored = Player.Heal(PerkRules.BloodlustHealing);
+        if (restored > 0) turnEvents.Add(new TurnEvent(TurnEventKind.Heal, Player.Position, restored));
     }
 
     /// <summary>
