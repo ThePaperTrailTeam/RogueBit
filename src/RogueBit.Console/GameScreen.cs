@@ -23,7 +23,8 @@ public sealed class GameScreen : SadConsole.Console
 {
     public const int ScreenWidth = 80;
     public const int MapTop = 1;
-    public const int StatusRow = MapTop + Run.MapHeight + 1;
+    public const int PerkRow = MapTop + Run.MapHeight;
+    public const int StatusRow = PerkRow + 1;
     public const int LogTop = StatusRow + 1;
     public const int LogLines = 6;
     public const int ScreenHeight = LogTop + LogLines;
@@ -419,6 +420,7 @@ public sealed class GameScreen : SadConsole.Console
             : player.Health * 2 <= player.MaxHealth ? theme.Warning
             : theme.Good;
 
+        this.Print(1, PerkRow, PerkPanel.Summary(player.Perks), theme.Equipment, Theme.Background);
         this.Print(1, StatusRow, health, healthColour, Theme.Background);
         this.Print(1 + health.Length, StatusRow, rest + gear, theme.TextDim, Theme.Background);
 
