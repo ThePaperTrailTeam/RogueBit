@@ -32,6 +32,9 @@ public static class EndOfRun
             // other one was telling the player their points were wrong.
             $"Floor {run.DeepestDepth}, {run.Turns} turns, {run.Score} points.",
 
+            // The plan the player followed, next to what it was worth.
+            .. run.Player.Perks.Count > 0 ? [PerkPanel.Summary(run.Player.Perks)] : Array.Empty<string>(),
+
             OnThisSeed(run, bestOnThisSeed),
             $"Best on any seed {best}.",
             "R to play the same seed again, Escape to leave.",

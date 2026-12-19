@@ -111,4 +111,19 @@ public class EndOfRunTests
             "Your best on seed 8 is 40.",
             EndOfRun.Lines(run, best: 900, bestOnThisSeed: 40));
     }
+
+    [Fact]
+    public void ThePanelListsThePerksTheRunTook()
+    {
+        Run run = DeepRun(to: 4);
+
+        Assert.Equal(3, run.Player.Perks.Count);
+        Assert.Contains(PerkPanel.Summary(run.Player.Perks), EndOfRun.Lines(run, best: 0));
+    }
+
+    [Fact]
+    public void ARunWithNoPerksHasNoEmptyLine()
+    {
+        Assert.DoesNotContain(string.Empty, EndOfRun.Lines(new Run(1), best: 0));
+    }
 }
