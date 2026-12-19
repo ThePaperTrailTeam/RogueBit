@@ -9,7 +9,18 @@ using System.Text.Json;
 /// <param name="DeepestDepth">The deepest floor it reached.</param>
 /// <param name="Turns">How long it lasted.</param>
 /// <param name="Won">True when the deep warden died and the run was won.</param>
-public sealed record FinishedRun(int Seed, int Score, int DeepestDepth, int Turns, bool Won);
+public sealed record FinishedRun(int Seed, int Score, int DeepestDepth, int Turns, bool Won)
+{
+    /// <summary>
+    /// The perks the run took, by name, the oldest first. It is nothing for a
+    /// run that an older version wrote.
+    ///
+    /// The version of the file does not change for this. A higher version
+    /// makes this build refuse the older file, and the next finished run then
+    /// writes over every run the player has on record.
+    /// </summary>
+    public IReadOnlyList<string>? Perks { get; init; }
+}
 
 /// <summary>
 /// What the file of finished runs holds.

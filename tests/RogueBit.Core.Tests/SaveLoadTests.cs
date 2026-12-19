@@ -469,4 +469,27 @@ public sealed class SaveLoadTests : IDisposable
         Assert.Equal(ActionResult.Refused, resumed.Wait());
         Assert.Equal(ActionResult.Took, resumed.ChoosePerk(resumed.PerkOffer[0]));
     }
+
+    [Fact]
+    public void AFinishedRunKeepsItsPerks()
+    {
+        System.History.Add(new FinishedRun(1, 40, 3, 100, false) { Perks = ["Tough", "Lunge"] });
+
+        Assert.Equal(["Tough", "Lunge"], System.History.LastOn(1)!.Perks);
+    }
+
+    [Fact]
+    public void ARecordFromBeforePerksIsReadAndKept()
+    {
+        Directory.CreateDirectory(directory);
+        File.WriteAllText(System.HistoryPath, """
+            { "Version": 1, "Runs": [ { "Seed": 7, "Score": 55, "DeepestDepth": 3, "Turns": 90, "Won": false } ] }
+            """);
+
+        System.History.Add(new FinishedRun(8, 10, 1, 5, false) { Perks = [] });
+
+        Assert.Equal(2, System.History.All().Count);
+        Assert.Equal(55, System.History.BestOn(7));
+        Assert.Null(System.History.LastOn(7)!.Perks);
+    }
 }

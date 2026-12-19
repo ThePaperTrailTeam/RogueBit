@@ -169,7 +169,10 @@ public sealed class GameScreen : SadConsole.Console
         scoreRecorded = true;
 
         bestOnThisSeed = saves.History.BestOn(run.Seed);
-        saves.History.Add(new FinishedRun(run.Seed, run.Score, run.DeepestDepth, run.Turns, run.HasWon));
+        saves.History.Add(new FinishedRun(run.Seed, run.Score, run.DeepestDepth, run.Turns, run.HasWon)
+        {
+            Perks = [.. run.Player.Perks.Select(p => p.ToString())],
+        });
 
         saves.Delete();
     }
