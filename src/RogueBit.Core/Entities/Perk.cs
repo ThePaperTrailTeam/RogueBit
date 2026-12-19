@@ -71,7 +71,7 @@ public static class PerkRules
     /// <summary>One line that tells what a perk does.</summary>
     public static string Describe(this Perk perk) => perk switch
     {
-        Perk.Tough => $"{ToughHealth} more health, now and at most.",
+        Perk.Tough => $"Your health and its limit rise by {ToughHealth}.",
         Perk.Strong => $"Each blow you land does {StrongPower} more.",
         Perk.Guarded => $"Each blow you take does {GuardedDefence} less.",
         Perk.Medic => $"Each potion heals {MedicHealing} more.",
