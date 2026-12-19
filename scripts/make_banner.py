@@ -57,7 +57,7 @@ def version() -> str:
 
 # How many tests the suite holds. Nothing in the repository states this, so it
 # is the one number here that has to be moved by hand.
-TESTS = 389
+TESTS = 432
 
 
 def _trim(state: dict) -> dict:
