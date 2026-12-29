@@ -74,8 +74,8 @@ public static class RunSerialiser
 
         player.TakeDamage(player.MaxHealth - Math.Clamp(data.Player.Health, 0, player.MaxHealth));
 
-        foreach (SavedItem item in data.Carried) player.Inventory.TryAdd(Restore(item));
-
+        // Equipment first: equipping takes it back out of the pack, so a
+        // full pack cannot crowd the weapon and armour out of the restore.
         if (data.Weapon is { } savedWeapon)
         {
             Item weapon = Restore(savedWeapon);
@@ -89,6 +89,8 @@ public static class RunSerialiser
             player.Inventory.TryAdd(armour);
             player.Inventory.TryEquip(armour);
         }
+
+        foreach (SavedItem item in data.Carried) player.Inventory.TryAdd(Restore(item));
 
         return Run.Resume(
             random: SeededRandom.Restore(data.Seed, data.RandomState, data.RandomIncrement),
