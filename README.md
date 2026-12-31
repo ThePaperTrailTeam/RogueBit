@@ -5,6 +5,7 @@
 _Shadowcasting, A\* pursuit and multi-floor dungeons, written from scratch on .NET 10_
 
 <p align="center">
+  <a href="https://github.com/ThePaperTrailTeam/RogueBit/releases"><img src="https://img.shields.io/github/downloads/ThePaperTrailTeam/RogueBit/total?style=for-the-badge&label=downloads&labelColor=555555&color=2C7D8C&logo=github&logoColor=white" alt="Downloads"/></a>
   <img src="https://img.shields.io/badge/.NET-10.0-512BD4?style=for-the-badge&logo=dotnet&logoColor=white" alt=".NET 10"/>
   <img src="https://img.shields.io/badge/SadConsole-10.10-2C7D8C?style=for-the-badge" alt="SadConsole 10.10"/>
   <img src="https://img.shields.io/badge/tests-432_passing-427819?style=for-the-badge" alt="432 tests passing"/>
